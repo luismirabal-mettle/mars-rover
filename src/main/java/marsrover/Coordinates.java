@@ -17,4 +17,8 @@ public record Coordinates(int x, int y) {
         return new Coordinates(this.x() + deltaX, this.y() + deltaY);
     }
 
+    @Override
+    public String toString() {
+        return "(%d, %d)".formatted(x, y);
+    }
 }

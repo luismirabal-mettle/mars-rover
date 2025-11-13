@@ -161,10 +161,10 @@ public class MarsRoverTest {
         var plateau = new Plateau(0, 0);
         var rover = new Rover(plateau, new Position(new Coordinates(0, 0), Orientation.NORTH));
 
-        assertThrows(
-                IllegalArgumentException.class,
+        IllegalStateException exception = assertThrows(
+                IllegalStateException.class,
                 () -> rover.explore(List.of(Instruction.MOVE))
         );
-
+        assertEquals("Coordinates (0, 1) are outside the plateau boundaries (0, 0)", exception.getMessage());
     }
 }
