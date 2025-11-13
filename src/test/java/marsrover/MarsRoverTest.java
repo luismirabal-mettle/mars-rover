@@ -18,28 +18,4 @@ public class MarsRoverTest {
         assertEquals(new Position(0, 1, Orientation.NORTH), finalPosition);
     }
 
-    private class Plateau {
-        public Plateau(int x, int y) {
-        }
-    }
-
-    private enum Orientation {
-        EAST, NORTH
-    }
-
-    private record Position(int x, int y, Orientation orientation) {
-    }
-
-    private class Rover {
-        public Rover(Plateau plateau, Position initialPosition) {
-        }
-
-        public Position explore(List<Object> instructions) {
-            return new Position(0, 1, Orientation.NORTH);
-        }
-    }
-
-    private enum Instruction {
-        MOVE, RIGHT
-    }
 }
