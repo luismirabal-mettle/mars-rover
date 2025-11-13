@@ -13,7 +13,11 @@ class Rover {
         Position finalPosition = initialPosition;
         for (Instruction instruction : instructions) {
             switch (instruction) {
-                case MOVE -> finalPosition = new Position(finalPosition.x(), finalPosition.y() + 1, finalPosition.orientation());
+                case MOVE -> {
+                    var x = finalPosition.orientation() == Orientation.EAST ? finalPosition.x() + 1 : finalPosition.x();
+                    var y = finalPosition.orientation() == Orientation.NORTH ? finalPosition.y() + 1 : finalPosition.y();
+                    finalPosition = new Position(x, y, finalPosition.orientation());
+                }
                 case LEFT -> finalPosition = new Position(finalPosition.x(), finalPosition.y(), finalPosition.orientation().left());
                 case RIGHT -> finalPosition = new Position(finalPosition.x(), finalPosition.y(), finalPosition.orientation().right());
             }
