@@ -14,8 +14,15 @@ class Rover {
         for (Instruction instruction : instructions) {
             switch (instruction) {
                 case MOVE -> {
-                    var deltaX = finalPosition.orientation() == Orientation.EAST ? 1 : 0;
-                    var deltaY = finalPosition.orientation() == Orientation.NORTH ? 1 : 0;
+                    int deltaX;
+                    if (finalPosition.orientation() == Orientation.EAST) deltaX = 1;
+                    else if (finalPosition.orientation() == Orientation.WEST) deltaX = -1;
+                    else deltaX = 0;
+
+                    int deltaY;
+                    if (finalPosition.orientation() == Orientation.NORTH) deltaY = 1;
+                    else if (finalPosition.orientation() == Orientation.SOUTH) deltaY = -1;
+                    else deltaY = 0;
                     finalPosition = finalPosition.move(deltaX, deltaY);
                 }
                 case LEFT -> finalPosition = finalPosition.rotateLeft();
