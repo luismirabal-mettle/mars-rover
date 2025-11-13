@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class MarsRoverTest {
 
@@ -153,5 +154,17 @@ public class MarsRoverTest {
         Position finalPosition = rover.explore(instructions);
 
         assertEquals(new Position(new Coordinates(5, 1), Orientation.EAST), finalPosition);
+    }
+
+    @Test
+    void failsIfMoveOutsideThePlateau() {
+        var plateau = new Plateau(0, 0);
+        var rover = new Rover(plateau, new Position(new Coordinates(0, 0), Orientation.NORTH));
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> rover.explore(List.of(Instruction.MOVE))
+        );
+
     }
 }
