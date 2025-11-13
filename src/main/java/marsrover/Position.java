@@ -12,4 +12,17 @@ record Position(int x, int y, Orientation orientation) {
     Position rotateRight() {
         return new Position(x(), y(), orientation().right());
     }
+
+    Position move() {
+        int deltaX;
+        if (orientation() == Orientation.EAST) deltaX = 1;
+        else if (orientation() == Orientation.WEST) deltaX = -1;
+        else deltaX = 0;
+
+        int deltaY;
+        if (orientation() == Orientation.NORTH) deltaY = 1;
+        else if (orientation() == Orientation.SOUTH) deltaY = -1;
+        else deltaY = 0;
+        return move(deltaX, deltaY);
+    }
 }

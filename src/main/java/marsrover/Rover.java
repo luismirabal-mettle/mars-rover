@@ -13,18 +13,7 @@ class Rover {
         Position finalPosition = initialPosition;
         for (Instruction instruction : instructions) {
             switch (instruction) {
-                case MOVE -> {
-                    int deltaX;
-                    if (finalPosition.orientation() == Orientation.EAST) deltaX = 1;
-                    else if (finalPosition.orientation() == Orientation.WEST) deltaX = -1;
-                    else deltaX = 0;
-
-                    int deltaY;
-                    if (finalPosition.orientation() == Orientation.NORTH) deltaY = 1;
-                    else if (finalPosition.orientation() == Orientation.SOUTH) deltaY = -1;
-                    else deltaY = 0;
-                    finalPosition = finalPosition.move(deltaX, deltaY);
-                }
+                case MOVE -> finalPosition = finalPosition.move();
                 case LEFT -> finalPosition = finalPosition.rotateLeft();
                 case RIGHT -> finalPosition = finalPosition.rotateRight();
             }
