@@ -39,6 +39,16 @@ public class MarsRoverTest {
     }
 
     @Test
+    void canTurnLeft() {
+        var plateau = new Plateau(0, 0);
+        var rover = new Rover(plateau, new Position(0, 0, Orientation.NORTH));
+
+        Position finalPosition = rover.explore(List.of(Instruction.LEFT));
+
+        assertEquals(new Position(0, 0, Orientation.WEST), finalPosition);
+    }
+
+    @Test
     void canTurnTwice() {
         var plateau = new Plateau(0, 0);
         var rover = new Rover(plateau, new Position(0, 0, Orientation.NORTH));

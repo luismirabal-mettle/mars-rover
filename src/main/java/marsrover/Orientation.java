@@ -11,7 +11,7 @@ enum Orientation {
         public Orientation right() {
             return EAST;
         }
-    };
+    }, WEST;
 
     public Orientation right() {
         return null;

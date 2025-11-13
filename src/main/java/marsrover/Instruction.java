@@ -1,5 +1,5 @@
 package marsrover;
 
 enum Instruction {
-    MOVE, RIGHT
+    MOVE, LEFT, RIGHT
 }
