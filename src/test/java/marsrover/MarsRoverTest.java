@@ -29,7 +29,7 @@ public class MarsRoverTest {
     }
 
     @Test
-    void canTurnOnce() {
+    void canTurnRight() {
         var plateau = new Plateau(0, 0);
         var rover = new Rover(plateau, new Position(0, 0, Orientation.NORTH));
 
