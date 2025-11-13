@@ -31,6 +31,11 @@ enum Orientation {
     },
     WEST {
         @Override
+        public Orientation right() {
+            return NORTH;
+        }
+
+        @Override
         public Orientation left() {
             return SOUTH;
         }
