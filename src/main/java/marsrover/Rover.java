@@ -3,13 +3,20 @@ package marsrover;
 import java.util.List;
 
 class Rover {
+    private final Position initialPosition;
+
     public Rover(Plateau plateau, Position initialPosition) {
+        this.initialPosition = initialPosition;
     }
 
     public Position explore(List<Instruction> instructions) {
-        Instruction firstInstruction = instructions.get(0);
-        var orientation = firstInstruction == Instruction.RIGHT ? Orientation.EAST :  Orientation.NORTH;
-        int y = firstInstruction == Instruction.MOVE ? instructions.size() : 0;
-        return new Position(0, y, orientation);
+        Position finalPosition = initialPosition;
+        for (Instruction instruction : instructions) {
+            switch (instruction) {
+                case MOVE -> finalPosition = new Position(finalPosition.x(), finalPosition.y() + 1, finalPosition.orientation());
+                case RIGHT -> finalPosition = new Position(finalPosition.x(), finalPosition.y(), Orientation.EAST);
+            }
+        }
+        return finalPosition;
     }
 }
