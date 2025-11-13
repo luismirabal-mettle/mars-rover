@@ -14,14 +14,15 @@ class Rover {
         for (Instruction instruction : instructions) {
             switch (instruction) {
                 case MOVE -> {
-                    var x = finalPosition.orientation() == Orientation.EAST ? finalPosition.x() + 1 : finalPosition.x();
-                    var y = finalPosition.orientation() == Orientation.NORTH ? finalPosition.y() + 1 : finalPosition.y();
-                    finalPosition = new Position(x, y, finalPosition.orientation());
+                    var deltaX = finalPosition.orientation() == Orientation.EAST ? 1 : 0;
+                    var deltaY = finalPosition.orientation() == Orientation.NORTH ? 1 : 0;
+                    finalPosition = finalPosition.move(deltaX, deltaY);
                 }
-                case LEFT -> finalPosition = new Position(finalPosition.x(), finalPosition.y(), finalPosition.orientation().left());
-                case RIGHT -> finalPosition = new Position(finalPosition.x(), finalPosition.y(), finalPosition.orientation().right());
+                case LEFT -> finalPosition = finalPosition.rotateLeft();
+                case RIGHT -> finalPosition = finalPosition.rotateRight();
             }
         }
         return finalPosition;
     }
+
 }
