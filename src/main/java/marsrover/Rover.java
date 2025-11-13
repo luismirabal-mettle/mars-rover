@@ -14,7 +14,7 @@ class Rover {
         for (Instruction instruction : instructions) {
             switch (instruction) {
                 case MOVE -> finalPosition = new Position(finalPosition.x(), finalPosition.y() + 1, finalPosition.orientation());
-                case RIGHT -> finalPosition = new Position(finalPosition.x(), finalPosition.y(), Orientation.EAST);
+                case RIGHT -> finalPosition = new Position(finalPosition.x(), finalPosition.y(), finalPosition.orientation().right());
             }
         }
         return finalPosition;

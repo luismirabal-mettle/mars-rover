@@ -1,5 +1,19 @@
 package marsrover;
 
 enum Orientation {
-    EAST, NORTH
+    EAST {
+        @Override
+        public Orientation right() {
+            return SOUTH;
+        }
+    }, SOUTH, NORTH {
+        @Override
+        public Orientation right() {
+            return EAST;
+        }
+    };
+
+    public Orientation right() {
+        return null;
+    }
 }
