@@ -67,4 +67,15 @@ public class MarsRoverTest {
 
         assertEquals(new Position(1, 0, Orientation.EAST), finalPosition);
     }
+
+    @Test
+    void canMoveInBothDirections() {
+        var plateau = new Plateau(1, 1);
+        var rover = new Rover(plateau, new Position(0, 0, Orientation.NORTH));
+
+        List<Instruction> instructions = List.of(Instruction.RIGHT, Instruction.MOVE, Instruction.LEFT, Instruction.MOVE);
+        Position finalPosition = rover.explore(instructions);
+
+        assertEquals(new Position(1, 1, Orientation.NORTH), finalPosition);
+    }
 }
