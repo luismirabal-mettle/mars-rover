@@ -7,6 +7,6 @@ class Rover {
     }
 
     public Position explore(List<Object> instructions) {
-        return new Position(0, 1, Orientation.NORTH);
+        return new Position(0, instructions.size(), Orientation.NORTH);
     }
 }

@@ -18,4 +18,13 @@ public class MarsRoverTest {
         assertEquals(new Position(0, 1, Orientation.NORTH), finalPosition);
     }
 
+    @Test
+    void canMoveTwice() {
+        var plateau = new Plateau(0, 2);
+        var rover = new Rover(plateau, new Position(0, 0, Orientation.NORTH));
+
+        Position finalPosition = rover.explore(List.of(Instruction.MOVE, Instruction.MOVE));
+
+        assertEquals(new Position(0, 2, Orientation.NORTH), finalPosition);
+    }
 }
