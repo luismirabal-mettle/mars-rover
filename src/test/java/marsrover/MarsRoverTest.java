@@ -132,4 +132,26 @@ public class MarsRoverTest {
 
         assertEquals(new Position(new Coordinates(1, 3), Orientation.NORTH), finalPosition);
     }
+
+    @Test
+    void canFollowSeveralInstructionsSecondExample() {
+        var plateau = new Plateau(5, 5);
+        var rover = new Rover(plateau, new Position(new Coordinates(3, 3), Orientation.EAST));
+
+        List<Instruction> instructions = List.of(
+                Instruction.MOVE,
+                Instruction.MOVE,
+                Instruction.RIGHT,
+                Instruction.MOVE,
+                Instruction.MOVE,
+                Instruction.RIGHT,
+                Instruction.MOVE,
+                Instruction.RIGHT,
+                Instruction.RIGHT,
+                Instruction.MOVE
+        );
+        Position finalPosition = rover.explore(instructions);
+
+        assertEquals(new Position(new Coordinates(5, 1), Orientation.EAST), finalPosition);
+    }
 }
