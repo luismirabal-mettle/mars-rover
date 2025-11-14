@@ -1,19 +1,16 @@
 package marsrover;
 
 class Plateau {
-    private final int mx;
-    private final int my;
+    private final Coordinates maxCoordinates;
 
-    public Plateau(int mx, int my) {
-        this.mx = mx;
-        this.my = my;
+    public Plateau(Coordinates maxCoordinates) {
+        this.maxCoordinates = maxCoordinates;
     }
 
-    public int getMX() {
-        return mx;
+    void checkRoverWithinBoundaries(Coordinates currentCoordinates) {
+        if (currentCoordinates.withinBoundariesOf(maxCoordinates)) {
+            throw new IllegalStateException(("Position %s is outside the plateau boundaries %s").formatted(currentCoordinates, maxCoordinates));
+        }
     }
 
-    public int getMY() {
-        return my;
-    }
 }
